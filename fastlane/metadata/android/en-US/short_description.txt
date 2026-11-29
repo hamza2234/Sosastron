@@ -1,1 +1,1 @@
-Nostr Client for Android
+Astro — a fast, open-source Nostr client for Android.

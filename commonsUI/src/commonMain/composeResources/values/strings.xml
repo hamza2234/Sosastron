@@ -5545,7 +5545,7 @@
     <string name="payment_targets_search_keywords" translatable="false">zap split, split, recipients, forward zaps</string>
     <string name="payment_targets_section_explainer">Add payment addresses for different networks (e.g. bitcoin, lightning, ethereum).</string>
     <string name="payto_amount_set_in_app">Pay in %1$s — you choose the amount there</string>
-    <string name="pdf_saved_to_the_gallery">PDF saved to Downloads/Amethyst</string>
+    <string name="pdf_saved_to_the_gallery">PDF saved to Downloads/Astro</string>
     <string name="people_list_explainer">Follow lists metadata can be seen by anyone on Nostr. Only your private members are encrypted.</string>
     <string name="people_list_title">Follow List Metadata</string>
     <string name="pictures">Pictures</string>

@@ -1,4 +1,4 @@
-<p><i>Amethyst</i> apporte le meilleur réseau social sur votre téléphone Android.
+<p><i>Astro</i> apporte le meilleur réseau social sur votre téléphone Android.
 Insérez simplement votre clé privée Nostr et commencez à poster.</p>
 
 <p><a href='https://nostr.com/' target='_blank' rel='nofollow noopener'>Nostr</a> est un protocole

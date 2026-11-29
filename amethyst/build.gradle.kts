@@ -279,10 +279,35 @@ android {
             .map { it.toBoolean() }
             .getOrElse(false)
 
+    // Release signing for the Play upload key. Credentials come from the environment or a
+    // local, git-ignored gradle property -- never from this file. When no keystore is
+    // configured the release build stays unsigned, so F-Droid and CI builds keep working.
+    val astroKeystore: String? =
+        providers.environmentVariable("ASTRO_KEYSTORE").orNull
+            ?: providers.gradleProperty("astroKeystore").orNull
+    signingConfigs {
+        if (astroKeystore != null && file(astroKeystore).exists()) {
+            create("release") {
+                storeFile = file(astroKeystore)
+                storePassword =
+                    providers.environmentVariable("ASTRO_KEYSTORE_PASSWORD").orNull
+                        ?: providers.gradleProperty("astroKeystorePassword").orNull
+                keyAlias =
+                    providers.environmentVariable("ASTRO_KEY_ALIAS").orNull
+                        ?: providers.gradleProperty("astroKeyAlias").orNull
+                        ?: "astro"
+                keyPassword =
+                    providers.environmentVariable("ASTRO_KEY_PASSWORD").orNull
+                        ?: providers.gradleProperty("astroKeyPassword").orNull
+            }
+        }
+    }
+
     buildTypes {
         getByName("release") {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             isMinifyEnabled = !skipMapping
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
