@@ -45,7 +45,7 @@ import com.vitorpamplona.amethyst.ui.theme.AmethystTheme
  */
 class HealthConnectRationaleActivity : AppCompatActivity() {
     companion object {
-        const val PRIVACY_POLICY_URL = "https://github.com/vitorpamplona/amethyst/blob/main/PRIVACY.md"
+        const val PRIVACY_POLICY_URL = "https://astro-policies.pages.dev/privacy"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

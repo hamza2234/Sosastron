@@ -75,7 +75,7 @@ private fun AcceptTerms(
                 append(stringRes(Res.string.i_accept_the))
                 appendLink(stringRes(Res.string.terms_of_use), primary) {
                     runCatching {
-                        uri.openUri("https://github.com/vitorpamplona/amethyst/blob/main/PRIVACY.md")
+                        uri.openUri("https://astro-policies.pages.dev/privacy")
                     }
                 }
             },

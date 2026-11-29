@@ -333,7 +333,7 @@ private fun InnerReactionRow(
                 ReactionRowAction.Reply -> {
                     ReplyReactionWithDialog(
                         baseNote,
-                        MaterialTheme.colorScheme.placeholderText,
+                        MaterialTheme.colorScheme.onSurface,
                         accountViewModel,
                         nav,
                         showCounter = item.showCounter,
@@ -347,7 +347,7 @@ private fun InnerReactionRow(
                         BoostWithDialog(
                             baseNote,
                             editState,
-                            MaterialTheme.colorScheme.placeholderText,
+                            MaterialTheme.colorScheme.onSurface,
                             accountViewModel,
                             nav,
                             showCounter = item.showCounter,
@@ -358,7 +358,7 @@ private fun InnerReactionRow(
                 ReactionRowAction.Like -> {
                     LikeReaction(
                         baseNote,
-                        MaterialTheme.colorScheme.placeholderText,
+                        MaterialTheme.colorScheme.onSurface,
                         accountViewModel,
                         nav,
                         showCounter = item.showCounter,
@@ -371,7 +371,7 @@ private fun InnerReactionRow(
                     // rails are suppressed for them.
                     ZapReaction(
                         baseNote,
-                        MaterialTheme.colorScheme.placeholderText,
+                        MaterialTheme.colorScheme.onSurface,
                         accountViewModel,
                         nav = nav,
                         showCounter = item.showCounter,
@@ -384,7 +384,7 @@ private fun InnerReactionRow(
                             note = baseNote,
                             accountViewModel = accountViewModel,
                             nav = nav,
-                            grayTint = MaterialTheme.colorScheme.placeholderText,
+                            grayTint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
                 }
@@ -392,7 +392,7 @@ private fun InnerReactionRow(
                 ReactionRowAction.Pay -> {
                     PayReaction(
                         baseNote = baseNote,
-                        grayTint = MaterialTheme.colorScheme.placeholderText,
+                        grayTint = MaterialTheme.colorScheme.onSurface,
                         accountViewModel = accountViewModel,
                     )
                 }
@@ -431,7 +431,7 @@ fun PayReaction(
     baseNote: Note,
     grayTint: Color,
     accountViewModel: AccountViewModel,
-    iconSizeModifier: Modifier = Size20Modifier,
+    iconSizeModifier: Modifier = Size22Modifier,
 ) {
     val authorPubkey = baseNote.author?.pubkeyHex ?: return
     val address = remember(authorPubkey) { PaymentTargetsEvent.createAddress(authorPubkey) }
@@ -790,7 +790,7 @@ fun ReplyViaVoiceReaction(
     accountViewModel: AccountViewModel,
     nav: INav,
     showCounter: Boolean = true,
-    iconSizeModifier: Modifier = Size19Modifier,
+    iconSizeModifier: Modifier = Size22Modifier,
     voiceRecordingState: MutableState<Boolean>? = null,
 ) {
     RecordAudioBox(
@@ -842,7 +842,7 @@ fun ReplyReaction(
     grayTint: Color,
     accountViewModel: AccountViewModel,
     showCounter: Boolean = true,
-    iconSizeModifier: Modifier = Size19Modifier,
+    iconSizeModifier: Modifier = Size22Modifier,
     onCounterClick: (() -> Unit)? = null,
     onPress: () -> Unit,
 ) {
@@ -1009,8 +1009,8 @@ fun BoostReaction(
     baseNote: Note,
     grayTint: Color,
     accountViewModel: AccountViewModel,
-    iconSizeModifier: Modifier = Size19Modifier,
-    iconSize: Dp = Size20dp,
+    iconSizeModifier: Modifier = Size22Modifier,
+    iconSize: Dp = 22.dp,
     showCounter: Boolean = true,
     onQuotePress: () -> Unit,
     onForkPress: () -> Unit,
@@ -1085,8 +1085,8 @@ fun LikeReaction(
     grayTint: Color,
     accountViewModel: AccountViewModel,
     nav: INav,
-    iconSize: Dp = Size18dp,
-    heartSizeModifier: Modifier = Size18Modifier,
+    iconSize: Dp = 22.dp,
+    heartSizeModifier: Modifier = Size22Modifier,
     iconFontSize: TextUnit = Font14SP,
     showCounter: Boolean = true,
 ) {
@@ -1150,7 +1150,7 @@ fun ObserveLikeIcon(
 @Composable
 private fun RenderReactionType(
     reactionType: String,
-    iconSizeModifier: Modifier = Size20Modifier,
+    iconSizeModifier: Modifier = Size22Modifier,
     iconFontSize: TextUnit,
 ) {
     // A bare `:shortcode:` (its event had no emoji tag) has no image: it falls to the text branch.
@@ -1278,8 +1278,8 @@ fun ZapReaction(
     baseNote: Note,
     grayTint: Color,
     accountViewModel: AccountViewModel,
-    iconSize: Dp = Size20dp,
-    iconSizeModifier: Modifier = Size20Modifier,
+    iconSize: Dp = 22.dp,
+    iconSizeModifier: Modifier = Size22Modifier,
     animationModifier: Modifier = Size14Modifier,
     showCounter: Boolean = true,
     nav: INav,
@@ -1941,7 +1941,7 @@ fun ReactionChoicePopupContent(
                 }
 
                 ClickableBox(modifier = reactionBox, onClick = onChangeAmount) {
-                    ChangeReactionIcon(modifier = Size28Modifier, MaterialTheme.colorScheme.placeholderText)
+                    ChangeReactionIcon(modifier = Size28Modifier, MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
@@ -2358,7 +2358,7 @@ fun ZapAmountChoiceGrid(
                 symbol = MaterialSymbols.Tune,
                 contentDescription = stringRes(Res.string.quick_zap_amounts),
                 modifier = Size18Modifier,
-                tint = MaterialTheme.colorScheme.placeholderText,
+                tint = MaterialTheme.colorScheme.onSurface,
             )
         }
     }

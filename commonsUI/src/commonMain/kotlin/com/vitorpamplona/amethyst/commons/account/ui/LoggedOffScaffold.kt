@@ -83,6 +83,7 @@ import com.vitorpamplona.amethyst.commons.hashtags.Amethyst
 import com.vitorpamplona.amethyst.commons.hashtags.CustomHashTagIcons
 import com.vitorpamplona.amethyst.commons.icons.symbols.MaterialSymbol
 import com.vitorpamplona.amethyst.commons.resources.Res
+import com.vitorpamplona.amethyst.commons.resources.astro_logo
 import com.vitorpamplona.amethyst.commons.resources.app_name
 import com.vitorpamplona.amethyst.commons.resources.connect_via_tor2
 import com.vitorpamplona.amethyst.commons.resources.ic_tor
@@ -273,8 +274,7 @@ private fun BrandMark(
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Image(
-            imageVector = CustomHashTagIcons.Amethyst,
-            // The name beside it already says it: a screen reader would read it twice.
+            painter = painterRes(Res.drawable.astro_logo, logoSize.value.toInt()),
             contentDescription = null,
             modifier = Modifier.size(logoSize),
             contentScale = ContentScale.Inside,
@@ -293,8 +293,7 @@ private fun BrandMark(
 private fun CompactBrandMark() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Image(
-            imageVector = CustomHashTagIcons.Amethyst,
-            // The name beside it already says it: a screen reader would read it twice.
+            painter = painterRes(Res.drawable.astro_logo, 40),
             contentDescription = null,
             modifier = Modifier.size(40.dp),
             contentScale = ContentScale.Inside,

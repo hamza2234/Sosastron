@@ -45,7 +45,7 @@ fun legalSettingsCategory(uriHandler: UriHandler): SettingsCategory? =
                     onClick = {
                         runCatching {
                             uriHandler.openUri(
-                                "https://github.com/vitorpamplona/amethyst/blob/main/PRIVACY.md",
+                                "https://astro-policies.pages.dev/privacy",
                             )
                         }
                     },
@@ -57,7 +57,7 @@ fun legalSettingsCategory(uriHandler: UriHandler): SettingsCategory? =
                     onClick = {
                         runCatching {
                             uriHandler.openUri(
-                                "https://github.com/vitorpamplona/amethyst/blob/main/PRIVACY.md#child-safety-standards",
+                                "https://astro-policies.pages.dev/child-safety",
                             )
                         }
                     },

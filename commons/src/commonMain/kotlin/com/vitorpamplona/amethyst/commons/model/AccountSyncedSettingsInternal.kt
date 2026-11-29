@@ -83,11 +83,10 @@ data class ReactionRowItem(
 
 val DefaultReactionRowItems =
     listOf(
+        ReactionRowItem(ReactionRowAction.Like),
         ReactionRowItem(ReactionRowAction.Reply),
         ReactionRowItem(ReactionRowAction.Boost),
-        ReactionRowItem(ReactionRowAction.Like),
         ReactionRowItem(ReactionRowAction.Zap),
-        ReactionRowItem(ReactionRowAction.Pay, enabled = false, showCounter = false),
         ReactionRowItem(ReactionRowAction.Share, showCounter = false),
     )
 

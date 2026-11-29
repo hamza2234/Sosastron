@@ -173,7 +173,7 @@ val HalfPadding = Modifier.padding(5.dp)
 val StdPadding = Modifier.padding(10.dp)
 val BigPadding = Modifier.padding(15.dp)
 
-val RowColSpacing = Arrangement.spacedBy(3.dp)
+val RowColSpacing = Arrangement.spacedBy(6.dp)
 val RowColSpacing5dp = Arrangement.spacedBy(5.dp)
 val RowColSpacing10dp = Arrangement.spacedBy(10.dp)
 
@@ -234,7 +234,7 @@ val ReactionRowExpandButton = Modifier.width(65.dp).padding(start = 31.dp)
 // The reactions row of a note whose author sits above a full-width body: the actions start at the
 // body's 12dp edge and the expand button takes a fixed slot at the end instead of the author column.
 val ReactionRowExpandButtonAtEnd = Modifier.width(28.dp)
-val ReactionRowHeightAlignedToText = Modifier.padding(vertical = 6.dp).heightIn(min = 24.dp).padding(horizontal = 12.dp)
+val ReactionRowHeightAlignedToText = Modifier.padding(vertical = 8.dp).heightIn(min = 28.dp).padding(horizontal = 12.dp)
 val ReactionRowZapraiserAlignedToText = Modifier.defaultMinSize(minHeight = 4.dp).padding(horizontal = 12.dp).fillMaxWidth()
 
 val WidthAuthorPictureModifier = Modifier.width(55.dp)
@@ -244,8 +244,8 @@ val VideoReactionColumnPadding = Modifier.padding(bottom = 75.dp)
 
 val DividerThickness = 0.25.dp
 
-val ReactionRowHeight = Modifier.padding(vertical = 7.dp).heightIn(min = 24.dp)
-val ReactionRowHeightWithPadding = Modifier.padding(vertical = 6.dp).heightIn(min = 24.dp).padding(horizontal = 10.dp)
+val ReactionRowHeight = Modifier.padding(vertical = 9.dp).heightIn(min = 28.dp)
+val ReactionRowHeightWithPadding = Modifier.padding(vertical = 8.dp).heightIn(min = 28.dp).padding(horizontal = 10.dp)
 val ReactionRowHeightChat = Modifier.height(20.dp)
 val ReactionRowHeightChatMaxWidth = Modifier.height(25.dp).fillMaxWidth()
 val UserNameRowHeight = Modifier.fillMaxWidth()
