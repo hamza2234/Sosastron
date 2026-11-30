@@ -1026,7 +1026,7 @@ open class Note(
                 base.values.forEach { list -> list.forEach { if (it.author == author) existing = it } }
                 val current = existing
                 if (current != null) {
-                    if (current.createdAt() >= note.createdAt()) return@withLock
+                    if ((current.createdAt() ?: 0L) >= (note.createdAt() ?: 0L)) return@withLock
                     base =
                         base
                             .mapValues { (_, list) -> list.filter { it.author != author } }

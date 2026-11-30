@@ -140,6 +140,16 @@ fun ReelCard(
                             .fillMaxWidth()
                             .padding(end = 88.dp, bottom = 16.dp + bottomInset, start = 12.dp),
                 )
+
+                ReelActionRail(
+                    baseNote = baseNote,
+                    accountViewModel = accountViewModel,
+                    nav = nav,
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 6.dp, bottom = 24.dp + bottomInset),
+                )
             }
         }
     }
