@@ -20,6 +20,8 @@
  */
 package com.vitorpamplona.amethyst.commons.ui.components
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
@@ -27,3 +29,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
  * video as a Short whatever its shape: it plays on its own, so it arrives as a clean picture.
  */
 val LocalShortVideo = staticCompositionLocalOf { false }
+
+/**
+ * When the reels player long-presses, it hides the reel's chrome (caption/rail) and pauses.
+ * The card provides this state; the player flips it. Null outside the reels feed.
+ */
+val LocalReelChromeHidden = compositionLocalOf<MutableState<Boolean>?> { null }

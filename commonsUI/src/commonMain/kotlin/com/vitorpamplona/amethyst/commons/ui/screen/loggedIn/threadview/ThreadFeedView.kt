@@ -24,7 +24,9 @@ package com.vitorpamplona.amethyst.commons.ui.screen.loggedIn.threadview
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,6 +72,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -499,19 +502,30 @@ fun RenderThreadFeed(
                         }
                     }
 
-                NoteCompose(
-                    baseNote = item,
-                    modifier = modifier,
-                    isBoostedNote = false,
-                    unPackReply = ReplyRenderType.NONE,
-                    // "Show anyway" on a hidden reply: skip the check that would hide it again.
-                    isHiddenFeed = showHiddenAnyway,
-                    quotesLeft = 3,
-                    parentBackgroundColor = background,
-                    accountViewModel = accountViewModel,
-                    nav = nav,
-                    onClick = onClick,
-                )
+                Box(modifier = modifier) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 8.dp, vertical = 3.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)),
+                    ) {
+                        NoteCompose(
+                            baseNote = item,
+                            modifier = Modifier,
+                            isBoostedNote = false,
+                            unPackReply = ReplyRenderType.NONE,
+                            // "Show anyway" on a hidden reply: skip the check that would hide it again.
+                            isHiddenFeed = showHiddenAnyway,
+                            quotesLeft = 3,
+                            parentBackgroundColor = background,
+                            accountViewModel = accountViewModel,
+                            nav = nav,
+                            onClick = onClick,
+                        )
+                    }
+                }
             }
 
             HorizontalDivider(

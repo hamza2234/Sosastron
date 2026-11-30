@@ -47,6 +47,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_SURFACE_VIEW
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
+import com.vitorpamplona.amethyst.commons.ui.components.LocalReelChromeHidden
+import com.vitorpamplona.amethyst.commons.ui.components.LocalShortVideo
 import com.vitorpamplona.amethyst.commons.ui.components.getDialogWindow
 import com.vitorpamplona.amethyst.commons.ui.playback.audioSquare
 import com.vitorpamplona.amethyst.commons.ui.playback.controls.BottomGradientOverlay
@@ -145,6 +147,8 @@ fun RenderVideoPlayer(
     // would drop a gesture in progress.
     val currentControllerState by rememberUpdatedState(controllerState)
     val currentControllerVisible by rememberUpdatedState(controllerVisible)
+    val reelMode = LocalShortVideo.current
+    val reelChromeHidden = LocalReelChromeHidden.current
 
     // Sync the per-video mute (Media3 player volume) with the volume swipe. Mirrors the mute
     // button's handler exactly, so its listener-driven icon flips when the swipe mutes/unmutes,
@@ -200,20 +204,40 @@ fun RenderVideoPlayer(
                     lastMeasured[1] = it.height
                     val (w, h) = clampViewportShortSide(it.width, it.height, viewportCeiling)
                     applyViewportConstraint(controllerState.controller, w, h)
-                }.pointerInput(isLive) {
-                    detectTapGestures(
-                        onTap = { currentControllerVisible.value = !currentControllerVisible.value },
-                        onDoubleTap = { offset ->
-                            if (!isLive) {
-                                val isLeftSide = offset.x < containerWidth[0] / 2
-                                if (isLeftSide) {
-                                    currentControllerState.controller.seekBackward()
-                                } else {
-                                    currentControllerState.controller.skipForward()
+                }.pointerInput(isLive, reelMode) {
+                    if (reelMode) {
+                        var longPressed = false
+                        detectTapGestures(
+                            onTap = { setVideoMuted(!isVideoMuted()) },
+                            onLongPress = {
+                                longPressed = true
+                                reelChromeHidden?.value = true
+                                currentControllerState.controller.pause()
+                            },
+                            onPress = {
+                                tryAwaitRelease()
+                                if (longPressed) {
+                                    longPressed = false
+                                    reelChromeHidden?.value = false
+                                    currentControllerState.controller.play()
                                 }
-                            }
-                        },
-                    )
+                            },
+                        )
+                    } else {
+                        detectTapGestures(
+                            onTap = { currentControllerVisible.value = !currentControllerVisible.value },
+                            onDoubleTap = { offset ->
+                                if (!isLive) {
+                                    val isLeftSide = offset.x < containerWidth[0] / 2
+                                    if (isLeftSide) {
+                                        currentControllerState.controller.seekBackward()
+                                    } else {
+                                        currentControllerState.controller.skipForward()
+                                    }
+                                }
+                            },
+                        )
+                    }
                 }.then(
                     if (isFullscreen) {
                         Modifier.fullscreenSwipeControls(
@@ -273,7 +297,7 @@ fun RenderVideoPlayer(
             hasBlurhash = hasBlurhash,
         )
 
-        if (showControls && controllerState.playbackError.value == null) {
+        if (showControls && !reelMode && controllerState.playbackError.value == null) {
             // A loaded-but-paused video (autoplay off, manual pause, scrolled away and back) looks
             // like a still image until tapped. The center play button, shown on its own, says video.
             // Only where the feed does not autoplay: with autoplay on, paused videos are just
@@ -316,6 +340,13 @@ fun RenderVideoPlayer(
                 videoUri = mediaItem.src.videoUri,
                 modifier = Modifier.align(Alignment.Center),
                 isLiveStream = isLive,
+            )
+        }
+
+        if (reelMode) {
+            ReelProgressBar(
+                player = controllerState.controller,
+                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
 

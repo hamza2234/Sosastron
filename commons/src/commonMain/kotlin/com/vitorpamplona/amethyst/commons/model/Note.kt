@@ -1016,13 +1016,33 @@ open class Note(
         syncLock.withLock {
             val tags = note.event?.tags ?: emptyArray()
             val reaction = note.event?.content?.firstFullCharOrEmoji(ImmutableListOfLists(tags)) ?: "+"
+            val author = note.author
 
-            val listOfAuthors = reactions[reaction]
+            // One reaction per author: a newer reaction replaces that author's previous one,
+            // whichever emoji it used. Older events arriving late are ignored so the latest wins.
+            var base = reactions
+            if (author != null) {
+                var existing: Note? = null
+                base.values.forEach { list -> list.forEach { if (it.author == author) existing = it } }
+                val current = existing
+                if (current != null) {
+                    if (current.createdAt() >= note.createdAt()) return@withLock
+                    base =
+                        base
+                            .mapValues { (_, list) -> list.filter { it.author != author } }
+                            .filterValues { it.isNotEmpty() }
+                }
+            }
+
+            val listOfAuthors = base[reaction]
             if (listOfAuthors == null) {
-                reactions = reactions + Pair(reaction, listOf(note))
+                reactions = base + Pair(reaction, listOf(note))
                 flowSet?.reactions?.invalidateData()
             } else if (!listOfAuthors.contains(note)) {
-                reactions = reactions + Pair(reaction, listOfAuthors + note)
+                reactions = base + Pair(reaction, listOfAuthors + note)
+                flowSet?.reactions?.invalidateData()
+            } else if (base !== reactions) {
+                reactions = base
                 flowSet?.reactions?.invalidateData()
             }
         }

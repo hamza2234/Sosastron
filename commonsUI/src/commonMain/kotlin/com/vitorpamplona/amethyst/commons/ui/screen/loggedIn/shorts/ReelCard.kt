@@ -41,6 +41,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,6 +71,7 @@ import com.vitorpamplona.amethyst.commons.model.navigation.Route
 import com.vitorpamplona.amethyst.commons.resources.Res
 import com.vitorpamplona.amethyst.commons.resources.show_less
 import com.vitorpamplona.amethyst.commons.resources.show_more
+import com.vitorpamplona.amethyst.commons.ui.components.LocalReelChromeHidden
 import com.vitorpamplona.amethyst.commons.ui.layouts.LocalDisappearingBarState
 import com.vitorpamplona.amethyst.commons.ui.layouts.LocalDisappearingScaffoldPadding
 import com.vitorpamplona.amethyst.commons.ui.navigation.navs.INav
@@ -105,13 +107,15 @@ fun ReelCard(
     val event = (baseNote.event as? VideoEvent) ?: return
     val backgroundColor = remember { mutableStateOf(Color.Transparent) }
     val bottomInset = reelBottomInset()
+    val chromeHidden = remember { mutableStateOf(false) }
 
-    Box(
-        modifier =
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black),
-    ) {
+    CompositionLocalProvider(LocalReelChromeHidden provides chromeHidden) {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(Color.Black),
+        ) {
         // A portrait video is taller than the page at this width; clip it so it can't paint over
         // the bars instead of being cropped to the reel.
         Box(
@@ -124,27 +128,20 @@ fun ReelCard(
             VideoCardImage(baseNote, event, backgroundColor, accountViewModel)
         }
 
-        ReelCaption(
-            baseNote = baseNote,
-            event = event,
-            accountViewModel = accountViewModel,
-            nav = nav,
-            modifier =
-                Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .padding(end = 88.dp, bottom = 16.dp + bottomInset, start = 12.dp),
-        )
-
-        ReelActionRail(
-            baseNote = baseNote,
-            accountViewModel = accountViewModel,
-            nav = nav,
-            modifier =
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(end = 6.dp, bottom = 24.dp + bottomInset),
-        )
+            if (!chromeHidden.value) {
+                ReelCaption(
+                    baseNote = baseNote,
+                    event = event,
+                    accountViewModel = accountViewModel,
+                    nav = nav,
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomStart)
+                            .fillMaxWidth()
+                            .padding(end = 88.dp, bottom = 16.dp + bottomInset, start = 12.dp),
+                )
+            }
+        }
     }
 }
 
